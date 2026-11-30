@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Experiment outputs (keep folder)
+experiment_outputs/*
+!experiment_outputs/.gitkeep
+

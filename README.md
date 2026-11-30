@@ -1,1 +1,58 @@
-# fracto-analysis
+# Fracto-Analysis
+
+Cross-dataset TinyViT-21M SEM fracture transfer experiments (zero-shot, INT4 quantized zero-shot, 2-shot prototypical, 2-shot linear probe).
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+## Layout
+
+```text
+fracto-analysis/
+  fracto_analysis/        # reusable package (models, data, checkpoints, inference, export)
+  models/                 # place .pth checkpoints here (nested folders OK)
+  target_dataset/
+    brittle/
+    ductile/
+    mixed/
+  notebooks/
+    fracto-analysis.ipynb # thin driver notebook
+  experiment_outputs/     # written by the notebook
+```
+
+Package modules mirror the `sem_fracture` pattern used by `modelling-sem.ipynb`:
+
+| Module | Responsibility |
+|---|---|
+| `constants.py` | Class map, ImageNet stats, timm name |
+| `models.py` | TinyViT create/load, embeddings, INT4 quantize |
+| `data.py` | Target dataset, transforms, support/query sampling |
+| `checkpoints.py` | Recursive discovery + best-model selection |
+| `metrics.py` | Scores + confusion matrices |
+| `inference.py` | Routes 1 / 2 / 3A / 3B |
+| `export.py` | Tables, predictions, research report |
+
+## Run
+
+### A) Zero-shot on a few unknown (unlabeled) images
+
+1. `pip install -r requirements.txt`
+2. Keep checkpoints under `models/` (already present is fine).
+3. Copy your images into `unknown_images/` (flat folder is fine).
+4. Open `notebooks/fracto-analysis.ipynb`.
+5. Run sections **2 → 6** (setup + checkpoint selection).
+6. Run **Quick unlabeled zero-shot**.
+7. Read `experiment_outputs/unlabeled_zeroshot_predictions.csv`.
+
+You do **not** need class folders or 2-shot labels for this path.
+
+### B) Full labeled cross-dataset evaluation
+
+1. Put labeled images in `target_dataset/{brittle,ductile,mixed}/` (or a CSV manifest).
+2. For few-shot routes, put **at least 2 images per class**.
+3. Open the notebook and **Run All** (sections 7–19).
+
+The notebook adds the project root to `sys.path` so `import fracto_analysis` works when the kernel cwd is `notebooks/`. This repo is standalone (no import from `sem-fracture-deep-learning`).
