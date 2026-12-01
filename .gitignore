@@ -226,3 +226,8 @@ __marimo__/
 experiment_outputs/*
 !experiment_outputs/.gitkeep
 
+
+# UDA outputs
+uda_outputs/*
+!uda_outputs/.gitkeep
+

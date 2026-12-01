@@ -56,3 +56,15 @@ You do **not** need class folders or 2-shot labels for this path.
 3. Open the notebook and **Run All** (sections 7–19).
 
 The notebook adds the project root to `sys.path` so `import fracto_analysis` works when the kernel cwd is `notebooks/`. This repo is standalone (no import from `sem-fracture-deep-learning`).
+
+### C) Source-free unsupervised adaptation (unlabelled target domain)
+
+Separate package: `source_free_uda/` (not coupled to the cross-dataset zero-shot code).
+
+1. Put ~190 unlabelled SEM images in `unknown_images/` (or set `DATASET_DIR`).
+2. Point `CHECKPOINT_PATH` at your TinyViT-21M `.pth`.
+3. Open `notebooks/tinyvit_source_free_unsupervised_adaptation.ipynb`.
+4. Run top-to-bottom (GPU recommended for E1–E3).
+5. Outputs land in `uda_outputs/` (baseline/adapted predictions, checkpoints, plots).
+
+Label-free validation only — no target accuracy/F1 without ground-truth labels.
