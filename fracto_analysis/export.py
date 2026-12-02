@@ -74,6 +74,7 @@ def comparison_table(results: dict[str, Any]) -> pd.DataFrame:
     for key, name in (
         ("route3a_prototypical", "3A prototypical 2-shot"),
         ("route3b_linear_probe", "3B linear probe 2-shot"),
+        ("route3c_tip_adapter", "3C tip-adapter cache"),
     ):
         result = results.get(key)
         if not result or result.get("skipped"):

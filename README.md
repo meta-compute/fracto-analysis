@@ -33,6 +33,7 @@ Package modules mirror the `sem_fracture` pattern used by `modelling-sem.ipynb`:
 | `checkpoints.py` | Recursive discovery + best-model selection |
 | `metrics.py` | Scores + confusion matrices |
 | `inference.py` | Routes 1 / 2 / 3A / 3B |
+| `tip_adapter.py` | Route 3C training-free reference cache |
 | `export.py` | Tables, predictions, research report |
 
 ## Run
@@ -54,6 +55,21 @@ You do **not** need class folders or 2-shot labels for this path.
 1. Put labeled images in `target_dataset/{brittle,ductile,mixed}/` (or a CSV manifest).
 2. For few-shot routes, put **at least 2 images per class**.
 3. Open the notebook and **Run All** (sections 7–19).
+
+### Route 3C — Tip-Adapter-style cache
+
+Training-free. Frozen TinyViT embeddings of labelled reference images vote on each query. This does not update model weights and does not use CLIP.
+
+**Labelled evaluation:** uses `target_dataset/` and the same `SUPPORT_IMAGES_PER_CLASS` / `FEW_SHOT_SEEDS` as Routes 3A and 3B. Support images form the cache; query images are held out.
+
+**Unlabelled prediction:**
+
+```text
+reference_dataset/brittle|ductile|mixed/
+unknown_images/
+```
+
+Outputs go to `experiment_outputs/tip_adapter/`. Unlabelled CSV confidence is a normalised cache score, not measured accuracy. If either folder is missing, that mode is skipped.
 
 The notebook adds the project root to `sys.path` so `import fracto_analysis` works when the kernel cwd is `notebooks/`. This repo is standalone (no import from `sem-fracture-deep-learning`).
 
