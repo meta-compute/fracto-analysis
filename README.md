@@ -91,7 +91,10 @@ Separate package: `jom_fewshot_supcon/` — does not change Routes 1–3C.
 
 1. Put provisional pseudo-labelled images in `jom_dataset/{brittle,ductile,mixed}/`.
 2. In `notebooks/fracto-analysis.ipynb`, find **JOM Few-Shot Supervised Contrastive Learning**.
-3. Set `RUN_JOM_SUPCON = True` and run that section.
-4. Outputs go to a new timestamped folder under `experiments/jom_fewshot_supcon/`.
+3. Set `RUN_JOM_SUPCON = True` to train, and/or `RUN_JOM_PREDICT = True` to classify an unknown folder.
+4. Set `JOM_UNKNOWN_DIR` (default `unknown_images/`).
+5. Outputs go under `experiments/jom_fewshot_supcon/run_<timestamp>/` (`unknown_predictions.csv` for inference).
+
+Inference uses the trained **JOM classifier head** (CE + SupCon during training). It is **not** CLIP-style image-to-gallery matching.
 
 Validation metrics only measure agreement with folder pseudo-labels, not verified scientific accuracy.

@@ -104,3 +104,14 @@ def test_existing_steel_checkpoint_still_loads():
     model = create_tinyvit21m(pretrained=False)
     load_checkpoint(model, ckpt)
     assert isinstance(model, nn.Module)
+
+
+def test_discover_unknown_images(tmp_path):
+    from PIL import Image
+    from jom_fewshot_supcon.predict import discover_unknown_images
+
+    Image.new("RGB", (32, 32), color=(10, 20, 30)).save(tmp_path / "a.png")
+    (tmp_path / "nested").mkdir()
+    Image.new("RGB", (32, 32), color=(40, 50, 60)).save(tmp_path / "nested" / "b.jpg")
+    paths = discover_unknown_images(tmp_path)
+    assert len(paths) == 2
