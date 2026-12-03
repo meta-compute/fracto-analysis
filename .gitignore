@@ -231,3 +231,7 @@ experiment_outputs/*
 uda_outputs/*
 !uda_outputs/.gitkeep
 
+
+# JOM SupCon experiment runs
+experiments/
+

@@ -84,3 +84,14 @@ Separate package: `source_free_uda/` (not coupled to the cross-dataset zero-shot
 5. Outputs land in `uda_outputs/` (baseline/adapted predictions, checkpoints, plots).
 
 Label-free validation only — no target accuracy/F1 without ground-truth labels.
+
+### D) JOM few-shot supervised contrastive learning (independent)
+
+Separate package: `jom_fewshot_supcon/` — does not change Routes 1–3C.
+
+1. Put provisional pseudo-labelled images in `jom_dataset/{brittle,ductile,mixed}/`.
+2. In `notebooks/fracto-analysis.ipynb`, find **JOM Few-Shot Supervised Contrastive Learning**.
+3. Set `RUN_JOM_SUPCON = True` and run that section.
+4. Outputs go to a new timestamped folder under `experiments/jom_fewshot_supcon/`.
+
+Validation metrics only measure agreement with folder pseudo-labels, not verified scientific accuracy.
